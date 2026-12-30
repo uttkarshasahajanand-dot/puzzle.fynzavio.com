@@ -1670,12 +1670,10 @@
                         if (utmMobile) {
                             setTimeout(() => isCorrect
                                 ? showClaimModal('All questions completed!', true, goToSuccess)
-                                : showWrongModal(true), 600);
-                        } else if (isCorrect) {
-                            // coins are ready, no second ad
-                            setTimeout(goToSuccess, 600);
+                                : showWrongModal(), 600);
                         } else {
-                            showWrongModal(false);
+                            // coins are ready, no second ad or popup, right or wrong
+                            setTimeout(goToSuccess, 600);
                         }
                     }
                 }
@@ -1755,17 +1753,13 @@
                     wonModal.show();
                 }
 
-                function showWrongModal(needsAd) {
+                function showWrongModal() {
                     const modalEl = document.getElementById('introWrongAnswerModal');
                     const wrongModal = bootstrap.Modal.getOrCreateInstance(modalEl);
                     const claimBtn = document.getElementById('introWrongClaimBtn');
                     const note = modalEl.querySelector('.intro-won-double');
-                    const ribbon = claimBtn.querySelector('.intro-claim-ad-ribbon');
-                    if (ribbon && !needsAd) ribbon.remove();
-                    if (needsAd) {
-                        modalEl.querySelector('.intro-won-amount').textContent = 'You still have ' + totalCoins + ' coins to claim.';
-                        note.textContent = 'Watch an ad to claim them.';
-                    }
+                    modalEl.querySelector('.intro-won-amount').textContent = 'You still have ' + totalCoins + ' coins to claim.';
+                    note.textContent = 'Watch an ad to claim them.';
                     wrongModal.show();
 
                     const finish = () => {
@@ -1774,13 +1768,12 @@
                     };
 
                     document.getElementById('introWrongCloseBtn').onclick = () => {
-                        if (needsAd) forfeitCoins();
+                        forfeitCoins();
                         finish();
                     };
                     claimBtn.onclick = (e) => {
                         e.preventDefault();
-                        if (needsAd) claimWithAd(claimBtn, note, finish);
-                        else finish();
+                        claimWithAd(claimBtn, note, finish);
                     };
                 }
 

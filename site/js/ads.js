@@ -258,7 +258,7 @@
     var el = e.target.closest(CLICKABLE);
     if (!el || e.target.closest(NOT_COUNTED)) return;
     function hold() { e.preventDefault(); e.stopImmediatePropagation(); }
-    if (busy) return hold();
+    if (busy || pending) return hold(); // one ad at a time
 
     var count = (parseInt(store.getItem("bfg_clicks"), 10) || 0) + 1;
     store.setItem("bfg_clicks", String(count));
