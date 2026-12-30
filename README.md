@@ -13,7 +13,7 @@ Also: games (6), blog (10 posts), sign-up, FAQ, rules, contact, partner and lega
 
 ## Ads
 
-Google Ad Manager, network code `23395801516`. The ad unit codes are set in `build/js/site-config.js`.
+Google Ad Manager, network code `23396527670`. The ad unit codes are set in `build/js/site-config.js`.
 
 | Ad unit code | Format | Where |
 |---|---|---|
